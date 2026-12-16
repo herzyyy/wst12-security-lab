@@ -33,5 +33,8 @@ Memeriksa keamanan dependency, konfigurasi rahasia, validasi input, tampilan bro
 - `.github/workflows/security.yml`: pipeline pemeriksaan keamanan awal
 - `LAPORAN_MAHASISWA.md`: laporan hasil pekerjaan
 
+### Bukti pengumpulan
+Tangkapan layar bukti terminal dan GitHub Actions tersimpan di folder `assets/images/`.
+
 ### Aturan
 Kerjakan secara individu atau sesuai arahan dosen. Jangan mengubah folder `tests`. Dilarang menggunakan data pribadi atau kredensial sungguhan. Perbaiki masalah dengan memahami penyebabnya, lalu buktikan melalui pengujian dan Git.
