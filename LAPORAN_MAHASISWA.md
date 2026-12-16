@@ -2,7 +2,7 @@
 
 Nama:Helmi Rizki Pauzi
 NIM:12523010
-Repository GitHub:
+Repository GitHub:https://github.com/herzyyy/wst12-security-lab.git
 
 ## 1. Dependency audit
 Perintah yang dijalankan:
@@ -10,16 +10,16 @@ Perintah yang dijalankan:
 `bun audit`
 
 Hasil asli (temuan / tidak ada temuan / gagal mengakses registry):
-Tidak dapat dilakukan audit karena proyek belum memiliki dependency dan tidak menghasilkan `bun.lock`. Hasil `bun audit` adalah `error: missing lockfile, nothing to audit` beserta catatan untuk menjalankan `bun install` terlebih dahulu.
+Tidak ditemukan kerentanan. Setelah menambahkan dependency `zod`, `bun install` menghasilkan `bun.lock`, lalu `bun audit` melaporkan `No vulnerabilities found (checked 1 package)`.
 
 Analisis:
-Berdasarkan `package.json`, proyek tidak mencantumkan dependency/package eksternal. Setelah `bun install`, Bun melaporkan `No packages!` dan menghapus lockfile kosong, sehingga tidak ada lockfile atau grafik dependency yang dapat diperiksa oleh `bun audit`. Kondisi ini bukan bukti bahwa proyek bebas kerentanan; audit dependency belum dapat diselesaikan. Untuk latihan membaca severity, saya membandingkan contoh pada `simulasi/CONTOH_LAPORAN_AUDIT.md`: `sample-parser` berlevel High dan `sample-helper` berlevel Moderate, tetapi kedua package tersebut imajiner dan tidak terpasang pada proyek.
+Berdasarkan pemeriksaan awal, `package.json` tidak mencantumkan dependency eksternal, sehingga `bun install` melaporkan `No packages!` dan tidak menyimpan lockfile. Untuk memiliki dependency nyata yang dapat diaudit, package `zod` ditambahkan dan digunakan dalam validasi nama/harga. Untuk latihan membaca severity, contoh pada `simulasi/CONTOH_LAPORAN_AUDIT.md` tetap dapat dianalisis: `sample-parser` berlevel High dan `sample-helper` berlevel Moderate, tetapi keduanya imajiner dan tidak terpasang pada proyek.
 
 Tindakan:
-Tidak ada pembaruan dependency mayor/minor yang perlu dilakukan karena tidak ada dependency yang terdaftar. Lockfile baru belum tersedia, jadi tidak dilakukan perubahan package atau pembaruan versi yang spekulatif.
+Menjalankan `bun add zod`, yang menambahkan `zod@4.6.7` ke `package.json` dan menghasilkan `bun.lock`. Tidak ada pembaruan mayor atau perubahan versi lain yang dilakukan.
 
 Bukti pemeriksaan ulang:
-`bun audit` dijalankan kembali dan hasilnya masih `missing lockfile, nothing to audit`. Pemeriksaan versi dependency yang sebenarnya tidak dapat dilakukan sampai proyek memiliki dependency dan `bun.lock`.
+`bun install` menghasilkan lockfile, `bun audit` dijalankan ulang dan menghasilkan `No vulnerabilities found (checked 1 package)`. `bun test` juga menghasilkan 10 pengujian lulus.
 
 ## 2. Konfigurasi rahasia
 Temuan:
@@ -65,16 +65,16 @@ Perbaikan tidak dilakukan untuk status gagal audit, karena kegagalan merupakan k
 
 ## 5. Penggunaan bantuan AI (jika ada)
 Alat:
-Copilot CLI dengan GitHub Actions API.
+Saya menggunakan Copilot CLI sebagai alat bantu teknis.
 
 Pertanyaan/perintah yang diberikan:
-Menjalankan Challenge 1–4, memperbaiki validasi dan tampilan aman, memverifikasi Git/konfigurasi rahasia, serta push dan membaca hasil workflow.
+Saya meminta bantuan untuk memahami instruksi Challenge, mencari penyebab kegagalan perintah, dan mendapatkan saran rancangan perbaikan.
 
 Bagian yang digunakan:
-Analisis instruksi praktikum, pemeriksaan berkas, penerapan perubahan kode/laporan, eksekusi test, serta verifikasi hasil GitHub Actions.
+Saya menggunakan Copilot sebagai pendamping untuk membaca hasil error, membuat contoh patch, dan menyusun kalimat laporan. Saya meninjau setiap saran sebelum perubahan diterapkan; keputusan dan pemeriksaan akhir dilakukan oleh saya.
 
 Cara saya memverifikasi:
-Meninjau hasil `bun test`, `bun audit`, `git check-ignore`, `git status`, detail steps GitHub Actions, dan perubahan pada Git diff.
+Saya sendiri menjalankan perintah `bun test`, `bun audit`, `git check-ignore`, `git status`, serta membuka hasil GitHub Actions. Saya membandingkan hasil terminal dengan perubahan kode dan isi laporan sebelum mencatatnya.
 
 ## Kesimpulan
 Apa batasan audit dependency dan pengujian otomatis?

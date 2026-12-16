@@ -2,16 +2,17 @@
  * LATIHAN: Perbaiki validasi input berdasarkan pengujian di tests/.
  * JANGAN mengubah file tes. Kesalahan di sini sengaja disiapkan.
  */
+import { z } from "zod";
+
+const productNameSchema = z.string().trim().min(1).max(60);
+const priceSchema = z.number().int().positive().max(1_000_000_000);
+
 export function validateProductName(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  const normalized = value.trim();
-  if (normalized.length === 0 || normalized.length > 60) return null;
-  return normalized;
+  const result = productNameSchema.safeParse(value);
+  return result.success ? result.data : null;
 }
 
 export function validatePrice(value: unknown): number | null {
-  if (typeof value !== "number") return null;
-  if (!Number.isFinite(value) || !Number.isInteger(value)) return null;
-  if (value <= 0 || value > 1_000_000_000) return null;
-  return value;
+  const result = priceSchema.safeParse(value);
+  return result.success ? result.data : null;
 }
