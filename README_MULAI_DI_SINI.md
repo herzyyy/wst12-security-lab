@@ -28,7 +28,7 @@ Memeriksa keamanan dependency, konfigurasi rahasia, validasi input, tampilan bro
 - `src/validation.ts`: latihan validasi masukan
 - `public/index.html`: latihan menyajikan data secara aman di browser
 - `compose.yaml`: Bun + MySQL
-- `config/demo-credentials.txt`: **kredensial dummy yang sengaja ditaruh keliru untuk latihan**, bukan kredensial sungguhan
+- `config/demo-credentials.txt`: tidak boleh digunakan untuk kredensial sungguhan; gunakan `.env` lokal yang diabaikan Git
 - `tests/validation.test.ts`: pengujian yang **tidak boleh diubah**
 - `.github/workflows/security.yml`: pipeline pemeriksaan keamanan awal
 - `LAPORAN_MAHASISWA.md`: laporan hasil pekerjaan

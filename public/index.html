@@ -31,8 +31,7 @@
       list.replaceChildren();
       products.forEach(product => {
         const li = document.createElement("li");
-        // TODO SECURITY LAB: periksa cara menyajikan teks dari pengguna.
-        li.innerHTML = `${product.name} — Rp${product.price}`;
+        li.textContent = `${product.name} — Rp${product.price}`;
         list.append(li);
       });
     }

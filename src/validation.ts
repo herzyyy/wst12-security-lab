@@ -4,10 +4,14 @@
  */
 export function validateProductName(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  return value; // TODO: cek nilai kosong, spasi, dan panjang maksimal 60 karakter
+  const normalized = value.trim();
+  if (normalized.length === 0 || normalized.length > 60) return null;
+  return normalized;
 }
 
 export function validatePrice(value: unknown): number | null {
   if (typeof value !== "number") return null;
-  return value; // TODO: hanya bilangan bulat positif dengan batas wajar
+  if (!Number.isFinite(value) || !Number.isInteger(value)) return null;
+  if (value <= 0 || value > 1_000_000_000) return null;
+  return value;
 }
