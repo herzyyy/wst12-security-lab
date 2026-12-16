@@ -71,10 +71,10 @@ Pertanyaan/perintah yang diberikan:
 Saya meminta bantuan untuk memahami instruksi Challenge, mencari penyebab kegagalan perintah, dan mendapatkan saran rancangan perbaikan.
 
 Bagian yang digunakan:
-Saya menggunakan Copilot sebagai pendamping untuk membaca hasil error, membuat contoh patch, dan menyusun kalimat laporan. Saya meninjau setiap saran sebelum perubahan diterapkan; keputusan dan pemeriksaan akhir dilakukan oleh saya.
+Copilot membantu memeriksa berkas, mengusulkan dan menerapkan perubahan kode/laporan, serta menjalankan beberapa perintah terminal selama sesi. Saya perlu meninjau perubahan dan mengulang pemeriksaan di terminal sendiri sebelum mengumpulkan hasil sebagai verifikasi pribadi.
 
 Cara saya memverifikasi:
-Saya sendiri menjalankan perintah `bun test`, `bun audit`, `git check-ignore`, `git status`, serta membuka hasil GitHub Actions. Saya membandingkan hasil terminal dengan perubahan kode dan isi laporan sebelum mencatatnya.
+Output `bun test`, `bun audit`, `git check-ignore`, dan `git status` yang tercatat selama sesi ini dijalankan melalui bantuan AI, bukan saya ketik sendiri. Saya akan mengulang perintah tersebut di terminal VS Code, memeriksa hasilnya, dan menyimpan tangkapan layar sebelum menyatakan telah memverifikasinya sendiri. Saya juga akan memeriksa run GitHub Actions terbaru setelah perubahan terakhir di-push.
 
 ## Kesimpulan
 Apa batasan audit dependency dan pengujian otomatis?
