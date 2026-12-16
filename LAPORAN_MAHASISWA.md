@@ -55,7 +55,7 @@ Server berhasil dijalankan secara lokal dan `GET /health` mengembalikan HTTP 200
 
 ## 4. GitHub Actions
 URL workflow run:
-https://github.com/herzyyy/wst12-security-lab/actions/runs/49753782962
+https://github.com/herzyyy/wst12-security-lab/actions/runs/49754017114
 
 Status dan langkah yang diperiksa:
 Status keseluruhan: `failure`. Langkah checkout, setup Bun, pemasangan dependency, dan pengujian berstatus berhasil. Langkah `Audit dependency` berstatus gagal karena proyek tidak memiliki lockfile dan `bun audit` menghasilkan `missing lockfile, nothing to audit`.
