@@ -55,14 +55,27 @@ Server berhasil dijalankan secara lokal dan `GET /health` mengembalikan HTTP 200
 
 ## 4. GitHub Actions
 URL workflow run:
+https://github.com/herzyyy/wst12-security-lab/actions/runs/49753782962
+
 Status dan langkah yang diperiksa:
+Status keseluruhan: `failure`. Langkah checkout, setup Bun, pemasangan dependency, dan pengujian berstatus berhasil. Langkah `Audit dependency` berstatus gagal karena proyek tidak memiliki lockfile dan `bun audit` menghasilkan `missing lockfile, nothing to audit`.
+
 Bukti perbaikan jika pernah gagal:
+Perbaikan tidak dilakukan untuk status gagal audit, karena kegagalan merupakan keadaan tidak dapat diaudit akibat tidak ada dependency/bun.lock, bukan temuan kerentanan yang dapat diperbarui. Pipeline hijau belum dicapai pada run ini. Jika dependency ditambahkan di masa mendatang, langkah install akan menghasilkan lockfile dan audit dapat dijalankan ulang.
 
 ## 5. Penggunaan bantuan AI (jika ada)
 Alat:
+Copilot CLI dengan GitHub Actions API.
+
 Pertanyaan/perintah yang diberikan:
+Menjalankan Challenge 1–4, memperbaiki validasi dan tampilan aman, memverifikasi Git/konfigurasi rahasia, serta push dan membaca hasil workflow.
+
 Bagian yang digunakan:
+Analisis instruksi praktikum, pemeriksaan berkas, penerapan perubahan kode/laporan, eksekusi test, serta verifikasi hasil GitHub Actions.
+
 Cara saya memverifikasi:
+Meninjau hasil `bun test`, `bun audit`, `git check-ignore`, `git status`, detail steps GitHub Actions, dan perubahan pada Git diff.
 
 ## Kesimpulan
 Apa batasan audit dependency dan pengujian otomatis?
+Audit dependency hanya efektif terhadap dependency yang terdaftar dan lockfile yang dapat diperiksa; tidak ada temuan saat ini berarti pemeriksaan tidak dapat dilakukan, bukan bukti project bebas kerentanan. Pengujian otomatis hanya memverifikasi kasus yang ditulis dalam suite dan langkah workflow; pipeline hijau tidak membuktikan seluruh sistem aman dari semua bentuk serangan atau kesalahan.
